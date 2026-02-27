@@ -39,4 +39,104 @@ Qrisp supports the execution of Quantum Gates on various quantum backends, inclu
 
 Read more about Backends {*here*}
 
+## Hamiltonian
 
+Qrisp provides a easy to use interface for simulating complex quantum behaviour of the total energy of systems, with the fundamental concept of Hamiltonians. They can be used to analyze complex interactions, for example simulating molecules in chemistry [1], but also have engineering [2], nanotechnology [3] and many more applications. The Hamiltonian UML class diagram shows all classes regarded to Hamiltonian simulation with its operations. 
+
+**Classes described in Hamiltonian:**
+
+- Hamiltonian
+- FermionicOperator
+- BoundQubitOperator
+- QubitOperator
+
+Read more about Hamiltonian {*here*}
+
+## Permeability
+
+Permeability is introduced into Qrisp’s implementation of uncomputation to generalize the concept of a controlled operation [4]. Qrisp uses the following classes to represent a DAG (directed acyclic graph) as a Permeability Graph, which is implemented as a subclass of NetworkX’s DiGraph class, whose details are omitted here.
+
+**Classes descirbed in Permeability:**
+
+- UnqompNode
+- AllocNode
+- DeallocNode
+- TerminatorNode
+- InstructionNode
+- PermeabilityGraph
+
+Read more about Remeability {*here*}
+
+## Operations
+
+In quantum computing there are various operations to manipulate the state of qubits within circuits. The classes listed below are implemented in Qrisp to provide basic functionalities such as quantum gates or measurements. Note that these classes represent operations that are appended to circuits, rather than circuits themselves. The class TruthTable is also included in the diagram for completeness and clarity.
+
+**Classes described in Operations:**
+
+- Operation
+- U3Gate
+- PauliGate
+- PTControlledOperation
+- ControlledOperation
+- CustomControlOperation
+- GZZ_wrapper
+- GXX_wrapper
+- QuasiRZZ
+- CLControlledOperation
+- ConjugatedOperation
+- GidneyLogicalAND
+- GraySynthGate
+- JonesToffoli
+- LogicSynthGate
+- TruthTable
+
+Read more about Operations {*here*}
+
+## QuantumManagement
+
+Qrisp provides a variety of classes to handle quantum variables. Session, circuit, and quantum state management are handled in different classes and provide a comprehensive framework of automation, maintaining interoperability with low-level representations like OpenQASM [5]. Following classes implement stated functionalities.
+
+**Classes described in QuantumManagement:**
+
+- BufferedQuantumState
+- QuantumState
+- ‘QuantumCircuit’
+- ‘QuantumSession’
+- Instruction
+- GroupedInstruction
+
+Read more about QuantumManagement {*here*}
+
+## Tensor
+
+Qrisp supports tensor algebra similar to NumPy, but adapted for quantum states. With the classes listed below, Qrisp implements miscellaneous types of arrays. The framework includes TensorFactor, a class that holds an instance of one of the array classes. The class also provides slicing, reshaping, tensor-contraction and matrix multiplication operations.
+
+**Classes described in Tensor:**
+- BiArray
+- DenseBiArray
+- DummyBiArray
+- SparseBiArray
+- TensorFactor
+
+Read more about Tensor {*here*}
+
+## QEnvironment and QPrimitive
+Qrisp supplies multiple environments that can be accessed with the python statement with. Qrisp treats these as if working with unmanaged resources, such as file streams. The environments are evaluated and result in an object that supports the context management protocol. For this the dunder methods ‘__enter__’ and ‘__exit__’ must be individually specified for the classes. Additionally the ‘QuantumPrimitive’ class and descendants are specified as the ‘QuantumEnvironments’ inherit from it.
+
+**Classes described in QEnvironemnt**
+- QuantumPrimitive
+- OperationPrimitive
+- QuantumEnvironment
+- ClControlEnvironment
+- ConjugationEnvironment
+- ControlEnvironment
+- CustomControlEnvironment
+- GateWrapEnvironment
+- GMSEnvironment
+- IterationEnvironment
+- JIterationEnvironment
+- JRangeIterator
+- ConditionEnvironment
+- InversionEnvironment
+
+Read more about QEnvironment and QPrimitive {*here*}
