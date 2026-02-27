@@ -24,4 +24,19 @@ The first chapter of this document is dedicated to provide a quick overview of t
 
 # Quick Overview:
 
+## Backend
+
+Qrisp supports the execution of Quantum Gates on various quantum backends, including IQM, AQT and IBM. The Backends UML class diagram joins all classes Qrisp implements to enable the interaction with Backends.<br>
+**Classes described in Backends:**
+
+- BackendClient
+- VirtualBackend
+- BackedServer
+- QiskitBackend
+- QiskitRuntimeBackend
+- BatchedBackend
+- AQTBackend
+
+Read more about Backends {*here*}
+
 
