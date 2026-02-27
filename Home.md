@@ -141,7 +141,7 @@ Qrisp supplies multiple environments that can be accessed with the python statem
 
 Read more about QEnvironment and QPrimitive {*here*}
 
-# Explanation
+# Diagram Explanation
 
 In the following chapter the details of the depicted classes are explained. Furthermore, interesting functionalities, attributes, constructors, methods, details and design choices are disclosed. 
 
