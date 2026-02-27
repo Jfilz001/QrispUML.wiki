@@ -1,6 +1,6 @@
 Welcome to the QrispUML wiki!
 
-
+# Introduction
 
 This documentation is dedicated to the class diagrams provided at (*insert*) for Eclipse Qrisp. The documentation refers to the discovery of classes of Eclipse Qrisp and their respective UML class diagram, special features that were defined during the design process and additions if necessary.
 
@@ -21,4 +21,7 @@ The efforts accumulated to {*number*} of class diagrams. They summarize classes 
 - Other
 
 The first chapter of this document is dedicated to provide a quick overview of the UML class diagrams listed above. The general purpose of the class diagrams is explained, and the described classes are defined. The second chapter goes into detail about the individual classes outlining design decisions, special annotations, and specific implementation details.
+
+# Quick Overview:
+
 
