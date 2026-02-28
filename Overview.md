@@ -37,7 +37,7 @@ Qrisp supports the execution of Quantum Gates on various quantum backends, inclu
 - BatchedBackend
 - AQTBackend
 
-Read more about Backends [*here*](Class-Details##Backends)
+Read more about Backends [*here*](Class-Details#Backends)
 
 ## Hamiltonian
 
@@ -50,7 +50,7 @@ Qrisp provides a easy to use interface for simulating complex quantum behaviour 
 - BoundQubitOperator
 - QubitOperator
 
-Read more about Hamiltonian [*here*](Class-Details##Hamiltonian)
+Read more about Hamiltonian [*here*](Class-Details#Hamiltonian)
 
 ## Permeability
 
