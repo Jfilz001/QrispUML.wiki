@@ -65,7 +65,7 @@ Permeability is introduced into Qrisp’s implementation of uncomputation to gen
 - InstructionNode
 - PermeabilityGraph
 
-Read more about Permeability [*here*](Class-Details##Permeability)
+Read more about Permeability [*here*](Class-Details#Permeability)
 
 ## Operations
 
@@ -90,7 +90,7 @@ In quantum computing there are various operations to manipulate the state of qub
 - LogicSynthGate
 - TruthTable
 
-Read more about Operations [*here*](Class-Details##Operations)
+Read more about Operations [*here*](Class-Details#Operations)
 
 ## QuantumManagement
 
@@ -105,7 +105,7 @@ Qrisp provides a variety of classes to handle quantum variables. Session, circui
 - Instruction
 - GroupedInstruction
 
-Read more about QuantumManagement [*here*](Class-Details##QuantumManagement)
+Read more about QuantumManagement [*here*](Class-Details#QuantumManagement)
 
 ## Tensor
 
