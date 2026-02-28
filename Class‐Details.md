@@ -10,3 +10,6 @@ The dunder methods or decorators have <<>> descriptions in the diagram to descri
 Every class attribute that has already been described in the parent class will not be referenced in the child class in the diagrams.
 
 In Python, class attributes describe what is in other statically typed object oriented languages considered to be a static method. When the documentations refers to class attributes it is refered to how classical object oriented languages define class attributes. Python class attributes are referred to as static methods, with an underlining.
+
+# Information about classes and methods
+‘BackendClient’ and every subclass of it implements a ‘run’ method (except for AQTBackend), taking a ‘‘QuantumCircuit’’ as ‘qc’ and a number of ‘shots’. The ‘run’ method executes the ‘qc’, delivering measurement results in form of a dictionary, mapping a bitstring to an integer. Some classes have slight variations on parameters.
