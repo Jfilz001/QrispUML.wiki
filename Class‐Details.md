@@ -14,6 +14,9 @@ In Python, class attributes describe what is in other statically typed object or
 
 ## Backends
 
+<img width="1281" height="734" alt="Backends" src="https://github.com/user-attachments/assets/0c335881-586c-4554-b975-46cee81fe4a2" />
+
+
 ### Information about classes and methods
 
 **‘BackendClient’** and every subclass of it implements a **‘run’** method (except for AQTBackend), taking a **‘‘QuantumCircuit’’** as **‘qc’** and a number of **‘shots’**. The **‘run’** method executes the **‘qc’**, delivering measurement results in form of a dictionary, mapping a bitstring to an integer. Some classes have slight variations on parameters.
