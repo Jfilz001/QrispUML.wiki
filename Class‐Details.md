@@ -23,3 +23,5 @@ In Python, class attributes describe what is in other statically typed object or
 An object of the class can be instantiated by an IP-Adress as a String ‘api_endpoint’ and optionally providing a ‘port’ integer and ‘token’ string.
 ### Details and design decisions:
 ‘BackendClient’ is a central class in the Backends diagram, as many classes inherit from it.
+
+
