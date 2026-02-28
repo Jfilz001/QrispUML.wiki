@@ -139,5 +139,5 @@ Qrisp supplies multiple environments that can be accessed with the python statem
 - ConditionEnvironment
 - InversionEnvironment
 
-Read more about QEnvironment and QPrimitive {*here*}
+Read more about QEnvironment and QPrimitive [here](Class-Details/QEnvironment-and-QPrimitive)
 
