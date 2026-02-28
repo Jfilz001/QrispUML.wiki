@@ -741,6 +741,8 @@ This concludes the ‘**Operations**’ UML class diagram.
 
 ## QuantumManagement
 
+[QuantumManagement.drawio](https://github.com/user-attachments/files/25622377/QuantumManagement.drawio)
+
 ### Information about classes and methods
 
 The **‘QuantumMangagement’** diagram is a very important diagram within the Qrisp framework. It contains central classed such as the **‘QuantumCircuit’** or ‘**QuantumSession**’ class, that provide some of the most basic functionalities of circuit and session management of Qrisp \[22\]. **‘QuantumCircuit’** work with Lists of qubits and classical bits and provide the basic structure for measurement of a circuit. ‘**QuantumCircuit**’ objects need to run within a **‘QuantumSession’**. Additionally ‘**Instruction**’ as well as ‘**GroupedInstruction**’ are also displayed in the diagram with the addition of ‘**QuantumState**’ and ‘**BufferedQuantumState**’.
@@ -1076,6 +1078,8 @@ This concludes the ‘**QuantumManagement**’ diagram.
 
 ## Tensor
 
+<img width="1281" height="1764" alt="Tensor" src="https://github.com/user-attachments/assets/2b27cab8-edce-4cd4-ad91-bf94ee5cb49a" />
+
 ### Information about classes and methods
 
 The ‘**Tensor**’ diagram contains different array and tensor classes describing different mathematical structures, close to numpy arrays. Three major class emerge from this diagram: ‘**DummyBiArray**’, ‘**DenseBiArray**’ and ‘**SparseBiArray**’. The class ‘**TensorFactor**’ instantiates either one of these classes.
@@ -1268,6 +1272,8 @@ The ‘**TensorFactor**’ class has two static attributes, which are underscore
 This concludes the ‘**Tensor**’ diagram.
 
 ## QEnvironment and QPrimitive
+
+<img width="2611" height="2464" alt="QEnvironment and QPrimitive" src="https://github.com/user-attachments/assets/75bb4149-f2d0-485f-88e3-f1e14c826e46" />
 
 ### Information about classes and methods
 
@@ -1668,6 +1674,8 @@ The class is an environment and thus implements the dunder methods required for 
 This concludes the QEnvironment and QPrimitive class diagram.
 
 ## QuantumVariables
+
+<img width="1251" height="3024" alt="QuantumVariables" src="https://github.com/user-attachments/assets/da79332c-c406-4a1c-bc02-a6311dba3531" />
 
 ### Information about classes and methods
 
