@@ -37,7 +37,7 @@ Qrisp supports the execution of Quantum Gates on various quantum backends, inclu
 - BatchedBackend
 - AQTBackend
 
-Read more about Backends [*here*](Class-Details##backends)
+Read more about Backends [*here*](Class-Details##Backends)
 
 ## Hamiltonian
 
