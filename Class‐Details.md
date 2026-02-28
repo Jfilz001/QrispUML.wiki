@@ -153,6 +153,8 @@ This concludes the **‘Backends’** UML class diagram.
 
 ## Hamiltonian
 
+<img width="1211" height="2574" alt="Hamiltonian" src="https://github.com/user-attachments/assets/338ad45c-ad6e-4e2d-81b7-28f5f4b5dabd" />
+
 ### Information about classes and methods:
 
 The Hamiltonian class itself is an abstract class. It can be implemented by one of its 3 subclasses. All of them have a **‘terms_dict’** dictionary as the only class Attribute but provide many methods, particularly many methods that alter the syntax of the eDSL.
