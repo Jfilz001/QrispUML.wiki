@@ -37,7 +37,7 @@ Qrisp supports the execution of Quantum Gates on various quantum backends, inclu
 - BatchedBackend
 - AQTBackend
 
-Read more about Backends [*here*](Class Details##Backends)
+Read more about Backends [*here*](Class-Details##Backends)
 
 ## Hamiltonian
 
@@ -50,7 +50,7 @@ Qrisp provides a easy to use interface for simulating complex quantum behaviour 
 - BoundQubitOperator
 - QubitOperator
 
-Read more about Hamiltonian [*here*](Class Details##Hamiltonian)
+Read more about Hamiltonian [*here*](Class-Details##Hamiltonian)
 
 ## Permeability
 
@@ -65,7 +65,7 @@ Permeability is introduced into Qrisp’s implementation of uncomputation to gen
 - InstructionNode
 - PermeabilityGraph
 
-Read more about Permeability [*here*](Class Details##Permeability)
+Read more about Permeability [*here*](Class-Details##Permeability)
 
 ## Operations
 
@@ -90,7 +90,7 @@ In quantum computing there are various operations to manipulate the state of qub
 - LogicSynthGate
 - TruthTable
 
-Read more about Operations [*here*](Class Details##Operations)
+Read more about Operations [*here*](Class-Details##Operations)
 
 ## QuantumManagement
 
@@ -105,7 +105,7 @@ Qrisp provides a variety of classes to handle quantum variables. Session, circui
 - Instruction
 - GroupedInstruction
 
-Read more about QuantumManagement [*here*](Class Details##QuantumManagement)
+Read more about QuantumManagement [*here*](Class-Details##QuantumManagement)
 
 ## Tensor
 
@@ -118,7 +118,7 @@ Qrisp supports tensor algebra similar to NumPy, but adapted for quantum states. 
 - SparseBiArray
 - TensorFactor
 
-Read more about Tensor [*here*](Class Details##Tensor)
+Read more about Tensor [*here*](Class-Details##Tensor)
 
 ## QEnvironment and QPrimitive
 Qrisp supplies multiple environments that can be accessed with the python statement with. Qrisp treats these as if working with unmanaged resources, such as file streams. The environments are evaluated and result in an object that supports the context management protocol. For this the dunder methods ‘__enter__’ and ‘__exit__’ must be individually specified for the classes. Additionally the ‘QuantumPrimitive’ class and descendants are specified as the ‘QuantumEnvironments’ inherit from it.
