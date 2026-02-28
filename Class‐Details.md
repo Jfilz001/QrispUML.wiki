@@ -225,6 +225,9 @@ This concludes the **‘Hamiltonian’** UML class diagram.
 
 ## Permeability
 
+<img width="1311" height="911" alt="Permeability" src="https://github.com/user-attachments/assets/bb8fa3dd-192b-49a2-b4a5-414d5d589141" />
+
+
 ### Information about classes and methods
 
 The **‘Permeability’** diagram is a collection of classes that provide the ability to represent a permeability DAGs (Directed Acyclic Graph), describing a clear hierarchical execution of a task \[17\]. This facilitates numerous powerful transformations such as parallelization, memory management, synthesis of uncomputation and many more use-cases \[18\]. Permeability is a property of quantum gates, that was initially introduced by Frauenhofer Institute in \[4\] and gives a formal meaning of what “constant” could mean for a quantum function \[18\]. For a more detailed understanding of Permeability, here is is a Definition out of \[4\]:
@@ -390,6 +393,9 @@ Its parents class is **‘nd.DiGraph’**. The **‘recent_node_dic’** maps cl
 This concludes the **‘Permeability** UML class diagram.
 
 ## Operations
+
+<img width="1411" height="2084" alt="Operations" src="https://github.com/user-attachments/assets/5b479702-9f6b-4e6c-9803-5740c0b4d68d" />
+
 
 ### Information about classes and methods
 
