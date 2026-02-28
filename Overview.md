@@ -50,7 +50,7 @@ Qrisp provides a easy to use interface for simulating complex quantum behaviour 
 - BoundQubitOperator
 - QubitOperator
 
-Read more about Hamiltonian [*here*](Class Details##Hamiltonian)
+Read more about Hamiltonian [*here*](Class Details## Hamiltonian)
 
 ## Permeability
 
