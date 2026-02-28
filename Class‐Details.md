@@ -1,11 +1,12 @@
-# Explanation
+## Explanation
 
-In the following chapter the details of the depicted classes are explained. Furthermore, interesting functionalities, attributes, constructors, methods, details and design choices are disclosed. 
+In the following chapter the details of the depicted classes are explained. Furthermore, interesting functionalities, attributes, constructors, methods, details and design choices are disclosed.
 
 Dictionaries are written as Maps, since they serve the same purpose and are more generally seen in UML class diagrams.
+
 Sometimes datatypes are listed with logical OR Operations (|) – this implies that due to the dynamic typing of the eDSL there are multiple datatypes possible.
 
-The dunder methods or decorators have <<>> descriptions in the diagram to describe the ground concept of the methods functionality.
+The dunder methods or decorators have _&lt;<&gt;>_ descriptions in the diagram to describe the ground concept of the methods functionality.
 
 Every class attribute that has already been described in the parent class will not be referenced in the child class in the diagrams.
 
