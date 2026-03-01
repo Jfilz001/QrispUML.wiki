@@ -67,7 +67,7 @@ Permeability is introduced into Qrisp’s implementation of uncomputation to gen
 
 Read more about Permeability [*here*](Class-Details#Permeability)
 
-## Operations
+## Operations (Updated to 0.8)
 
 In quantum computing there are various operations to manipulate the state of qubits within circuits. The classes listed below are implemented in Qrisp to provide basic functionalities such as quantum gates or measurements. Note that these classes represent operations that are appended to circuits, rather than circuits themselves. The class TruthTable is also included in the diagram for completeness and clarity.
 
