@@ -394,8 +394,7 @@ This concludes the **‘Permeability** UML class diagram.
 
 ## Operations
 
-<img width="1411" height="2084" alt="Operations" src="https://github.com/user-attachments/assets/5b479702-9f6b-4e6c-9803-5740c0b4d68d" />
-
+<img width="1412" height="2094" alt="Operations" src="https://github.com/user-attachments/assets/b7ebe95a-9980-49de-a5ba-6b7da8663724" />
 
 ### Information about classes and methods
 
