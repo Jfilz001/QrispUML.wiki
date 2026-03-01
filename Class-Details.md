@@ -430,7 +430,7 @@ The class has many useful methods. The methods give possibilities to manipulate 
 
 #### Details and design decision:
 
-The ‘**Operation**’ class is central of the diagram. With the ‘**append**’ method from ‘**‘QuantumCircuit’**’ it is possible to apply these objects to a quantum circuit. A ‘**‘QuantumCircuit’**’ can be converted to a ‘**Operation**’ object with the ‘**to_gate**’ function of the ‘**‘QuantumCircuit’**’. Its sub classes are:  
+The ‘**Operation**’ class is central of the diagram. With the ‘**append**’ method from ‘**QuantumCircuit**’ it is possible to apply these objects to a quantum circuit. A ‘**QuantumCircuit**’ can be converted to a ‘**Operation**’ object with the ‘**to_gate**’ function of the ‘**QuantumCircuit**’. Its sub classes are:  
 
 - **PTControlledOperation**
 - **ControlledOperation**
@@ -445,6 +445,8 @@ The ‘**Operation**’ class is central of the diagram. With the ‘**append**�
 - **GraySynthGate**
 - **JonesToffoli**
 - **LogicSynthGate**
+- **StimNoiseGate**
+- **ParityOperation**
 
 ### PTControlledOperation
 
@@ -573,6 +575,34 @@ The class has two methods, an ‘**inverse**’ method, which returns the invers
 #### Details and design decision:
 
 The class has no unique attributes. It inherits from ‘**Operation**’.
+
+### StimNoiseGate
+
+#### Class functionality:
+
+As described in the Qrisp source code \[34\]:
+
+“Class for representing Stim errors in Qrisp circuits. This class is used to wrap Stim instructions into Qrisp Operations. These operations are effectively identity gates (they have an empty definition) but carry the information about the Stim noise channel. When converted to Stim circuits, these operations are replaced by the corresponding Stim instruction.”
+
+#### Class constructor:
+
+The class constructor receives 3 parameters:
+
+- Stim_name: String – this parameter is the name of the Stim error gate \[34\]. This attribute gets instantiated.
+- params: float -  “The parameters of the error channel (e.g. error probability). Further details about the semantics of the parameters can be found in the ‘Stims gate reference https://github.com/quantumlib/Stim/blob/main/doc/gates.md#noise-channels’” \[34\]
+- pauli_string: String – “A string of Pauli operators (e.g. \`\`XX\`\`) for correlated errors.” \[34\] This attribute gets instantiated and is optional.
+
+#### Class methods:
+
+The class methods are as follows:
+
+- ‘**inverse**’ – this method throws an exception
+- ‘**control**’ – this method throws an exception
+- ‘**c_if**’ – this method throws an exception
+
+#### Details and design decision:
+
+This class inherits from the ‘**Operation**’ class.
 
 ### U3Gate
 
@@ -715,6 +745,26 @@ The class provides an ‘**inverse**’ method.
 #### Details and design decision:
 
 The class inherits from ‘**Operation**’ and has an composition to an object of ‘**TruthTable**’. This is because a ‘**TruthTable**’ for the ‘**LogicSynthGate**’ could not exist without a ‘**LogicSynthGate**’.
+
+### ParityOperation
+
+#### Class functionality:
+
+The class is described in the Qrisp source code \[34\]
+
+“Operation class representing a Stim parity instructions (DETECTOR or OBSERVABLE_INCLUDE). This operation is used to interface with Stim's DETECTOR and OBSERVABLE instructions during the conversion process. It acts as a placeholder in the Qrisp QuantumCircuit. The operation takes n input clbits (the measurements to compute parity of). Parity results are tracked via ParityHandle objects returned by jaspr.to_qc()."
+
+#### Class constructor and attributes:
+
+The constructor receives 3 parameters:
+
+- ‘**num_inputs: int**’ – This parameter creates a definition ‘**QuantumCircuit**’ that is later used in the parents constructor
+- ‘**expectation: int = 0**’ – this parameter is by default 0 and gets instantiated. It is not used within the class
+- ‘**observable: bool = false**’ – this parameter is by default false and gets instantiated. It is not used within the class
+
+#### Details and design decision:
+
+This class implements no methods. It inherits from the ‘**Operation**’ class
 
 ### TruthTable
 
