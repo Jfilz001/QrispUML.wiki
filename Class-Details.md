@@ -392,7 +392,7 @@ Its parents class is **‘nd.DiGraph’**. The **‘recent_node_dic’** maps cl
 
 This concludes the **‘Permeability** UML class diagram.
 
-## Operations (Updated to 0.8)
+## Operations
 
 <img width="1412" height="2094" alt="Operations" src="https://github.com/user-attachments/assets/b7ebe95a-9980-49de-a5ba-6b7da8663724" />
 
