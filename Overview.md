@@ -82,6 +82,8 @@ In quantum computing there are various operations to manipulate the state of qub
 - GZZ_wrapper
 - GXX_wrapper
 - QuasiRZZ
+- StimNoiseGate
+- ParityOperation
 - CLControlledOperation
 - ConjugatedOperation
 - GidneyLogicalAND
