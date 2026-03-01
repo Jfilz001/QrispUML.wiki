@@ -14,9 +14,6 @@ In Python, class attributes describe what is in other statically typed object or
 
 ## Backends
 
-<img width="1281" height="734" alt="Backends" src="https://github.com/user-attachments/assets/0c335881-586c-4554-b975-46cee81fe4a2" />
-
-
 ### Information about classes and methods
 
 **‘BackendClient’** and every subclass of it implements a **‘run’** method (except for AQTBackend), taking a **‘‘QuantumCircuit’’** as **‘qc’** and a number of **‘shots’**. The **‘run’** method executes the **‘qc’**, delivering measurement results in form of a dictionary, mapping a bitstring to an integer. Some classes have slight variations on parameters.
@@ -153,8 +150,6 @@ This concludes the **‘Backends’** UML class diagram.
 
 ## Hamiltonian
 
-<img width="1211" height="2574" alt="Hamiltonian" src="https://github.com/user-attachments/assets/338ad45c-ad6e-4e2d-81b7-28f5f4b5dabd" />
-
 ### Information about classes and methods:
 
 The Hamiltonian class itself is an abstract class. It can be implemented by one of its 3 subclasses. All of them have a **‘terms_dict’** dictionary as the only class Attribute but provide many methods, particularly many methods that alter the syntax of the eDSL.
@@ -224,9 +219,6 @@ Some class methods can be called, without instantiating the class, such as the *
 This concludes the **‘Hamiltonian’** UML class diagram.
 
 ## Permeability
-
-<img width="1311" height="911" alt="Permeability" src="https://github.com/user-attachments/assets/bb8fa3dd-192b-49a2-b4a5-414d5d589141" />
-
 
 ### Information about classes and methods
 
@@ -392,9 +384,7 @@ Its parents class is **‘nd.DiGraph’**. The **‘recent_node_dic’** maps cl
 
 This concludes the **‘Permeability** UML class diagram.
 
-## Operations (Updated to 0.8)
-
-<img width="1412" height="2094" alt="Operations" src="https://github.com/user-attachments/assets/b7ebe95a-9980-49de-a5ba-6b7da8663724" />
+## Operations
 
 ### Information about classes and methods
 
@@ -430,7 +420,7 @@ The class has many useful methods. The methods give possibilities to manipulate 
 
 #### Details and design decision:
 
-The ‘**Operation**’ class is central of the diagram. With the ‘**append**’ method from ‘**‘QuantumCircuit’**’ it is possible to apply these objects to a quantum circuit. A ‘**‘QuantumCircuit’**’ can be converted to a ‘**Operation**’ object with the ‘**to_gate**’ function of the ‘**‘QuantumCircuit’**’. Its sub classes are:  
+The ‘**Operation**’ class is central of the diagram. With the ‘**append**’ method from ‘**QuantumCircuit**’ it is possible to apply these objects to a quantum circuit. A ‘**QuantumCircuit**’ can be converted to a ‘**Operation**’ object with the ‘**to_gate**’ function of the ‘**QuantumCircuit**’. Its sub classes are:  
 
 - **PTControlledOperation**
 - **ControlledOperation**
@@ -445,6 +435,8 @@ The ‘**Operation**’ class is central of the diagram. With the ‘**append**�
 - **GraySynthGate**
 - **JonesToffoli**
 - **LogicSynthGate**
+- **StimNoiseGate**
+- **ParityOperation**
 
 ### PTControlledOperation
 
@@ -573,6 +565,34 @@ The class has two methods, an ‘**inverse**’ method, which returns the invers
 #### Details and design decision:
 
 The class has no unique attributes. It inherits from ‘**Operation**’.
+
+### StimNoiseGate
+
+#### Class functionality:
+
+As described in the Qrisp source code \[34\]:
+
+“Class for representing Stim errors in Qrisp circuits. This class is used to wrap Stim instructions into Qrisp Operations. These operations are effectively identity gates (they have an empty definition) but carry the information about the Stim noise channel. When converted to Stim circuits, these operations are replaced by the corresponding Stim instruction.”
+
+#### Class constructor:
+
+The class constructor receives 3 parameters:
+
+- Stim_name: String – this parameter is the name of the Stim error gate \[34\]. This attribute gets instantiated.
+- params: float -  “The parameters of the error channel (e.g. error probability). Further details about the semantics of the parameters can be found in the ‘Stims gate reference https://github.com/quantumlib/Stim/blob/main/doc/gates.md#noise-channels’” \[34\]
+- pauli_string: String – “A string of Pauli operators (e.g. \`\`XX\`\`) for correlated errors.” \[34\] This attribute gets instantiated and is optional.
+
+#### Class methods:
+
+The class methods are as follows:
+
+- ‘**inverse**’ – this method throws an exception
+- ‘**control**’ – this method throws an exception
+- ‘**c_if**’ – this method throws an exception
+
+#### Details and design decision:
+
+This class inherits from the ‘**Operation**’ class.
 
 ### U3Gate
 
@@ -716,6 +736,26 @@ The class provides an ‘**inverse**’ method.
 
 The class inherits from ‘**Operation**’ and has an composition to an object of ‘**TruthTable**’. This is because a ‘**TruthTable**’ for the ‘**LogicSynthGate**’ could not exist without a ‘**LogicSynthGate**’.
 
+### ParityOperation
+
+#### Class functionality:
+
+The class is described in the Qrisp source code \[34\]
+
+“Operation class representing a Stim parity instructions (DETECTOR or OBSERVABLE_INCLUDE). This operation is used to interface with Stim's DETECTOR and OBSERVABLE instructions during the conversion process. It acts as a placeholder in the Qrisp QuantumCircuit. The operation takes n input clbits (the measurements to compute parity of). Parity results are tracked via ParityHandle objects returned by jaspr.to_qc()."
+
+#### Class constructor and attributes:
+
+The constructor receives 3 parameters:
+
+- ‘**num_inputs: int**’ – This parameter creates a definition ‘**QuantumCircuit**’ that is later used in the parents constructor
+- ‘**expectation: int = 0**’ – this parameter is by default 0 and gets instantiated. It is not used within the class
+- ‘**observable: bool = false**’ – this parameter is by default false and gets instantiated. It is not used within the class
+
+#### Details and design decision:
+
+This class implements no methods. It inherits from the ‘**Operation**’ class
+
 ### TruthTable
 
 #### Class functionality:
@@ -739,8 +779,6 @@ While this class is not an Operation it is closely related to the ‘**LogicSynt
 This concludes the ‘**Operations**’ UML class diagram.
 
 ## QuantumManagement
-
-<img width="1721" height="3453" alt="QuantumManagement" src="https://github.com/user-attachments/assets/1d491610-e95c-4138-9ac9-8dc888e78a45" />
 
 ### Information about classes and methods
 
@@ -1077,8 +1115,6 @@ This concludes the ‘**QuantumManagement**’ diagram.
 
 ## Tensor
 
-<img width="1281" height="1764" alt="Tensor" src="https://github.com/user-attachments/assets/2b27cab8-edce-4cd4-ad91-bf94ee5cb49a" />
-
 ### Information about classes and methods
 
 The ‘**Tensor**’ diagram contains different array and tensor classes describing different mathematical structures, close to numpy arrays. Three major class emerge from this diagram: ‘**DummyBiArray**’, ‘**DenseBiArray**’ and ‘**SparseBiArray**’. The class ‘**TensorFactor**’ instantiates either one of these classes.
@@ -1272,8 +1308,6 @@ This concludes the ‘**Tensor**’ diagram.
 
 ## QEnvironment and QPrimitive
 
-<img width="2611" height="2464" alt="QEnvironment and QPrimitive" src="https://github.com/user-attachments/assets/75bb4149-f2d0-485f-88e3-f1e14c826e46" />
-
 ### Information about classes and methods
 
 The ‘**Environment**’ diagram is named after the central class of the diagram. It unites the ‘**QuantumPrimitive**’ with its descendants, outlining the class hierarchy. Different implementations of ‘**QuantumEnvironments**’ can be found in this diagram.
@@ -1420,7 +1454,7 @@ The ‘**qRange**’ class has two dunder methods that are labelled as ‘**&lt;
 
 As described in the qrisp documentation \[25\]:
 
-“**This** [**QuantumEnvironment**](https://www.qrisp.eu/reference/Quantum%20Environments/index.html#quantumenvironment) **can be used for perfoming conjugated operations. An arbitrary unitary  can be conjugated by another unitary  :**
+“**This [QuantumEnvironment](https://www.qrisp.eu/reference/Quantum%20Environments/index.html"%20\l%20"quantumenvironment) can be used for perfoming conjugated operations. An arbitrary unitary  can be conjugated by another unitary  :**
 
 **This structure appears in many quantum algorithms such as** [**Grover**](https://arxiv.org/abs/quant-ph/9605043)**,** [**Quantum backtracking**](https://arxiv.org/abs/1509.02374) **or** [**Fourier arithmetic**](https://arxiv.org/abs/quant-ph/0008033)**.**
 
@@ -1517,7 +1551,7 @@ The class is an environment and thus implements the dunder methods required for 
 As described in the Qrisp documentation:  
 “**This environment allows to hide complexity in the circuit visualisation. Operations appended inside this environment are bundled into a single** [**Instruction**](https://www.qrisp.eu/reference/Circuit%20Manipulation/Instruction.html#instruction) **object.**
 
-**The functionality of this** [**Quantum Environments**](https://www.qrisp.eu/reference/Quantum%20Environments/index.html#quantumenvironment) **can also be used with the** [**gate_wrap**](https://www.qrisp.eu/reference/generated/qrisp.gate_wrap.html#qrisp.gate_wrap) **decorator.**
+**The functionality of this** [**Quantum Environments**](https://www.qrisp.eu/reference/Quantum%20Environments/index.html#quantumenvironment) **can also be used with the [gate_wrap](https://www.qrisp.eu/reference/generated/qrisp.gate_wrap.html"%20\l%20"qrisp.gate_wrap"%20\o%20"qrisp.gate_wrap) decorator.**
 
 **After compiling, the wrapped instruction can be retrieved using the .instruction attribute.**“ \[27\]
 
@@ -1559,7 +1593,7 @@ This class has no unique attributes and inherits from the ‘**QuantumEnvironmen
 As described in the Qrisp documentation:  
 <br/>“**This QuantumEnvironment can be used for reducing bottlenecks in compilation time. Many algorithms such as Grover or QPE require repeated execution of the same quantum circuit. When scaling up complex algorithms that perform a lot of non-trivial logic many iterations can significantly slow down the compilation speed. The IterationEnvironment remedies this flaw by recording the circuit of a single iteration and then duplicating the instructions the required amount of times.**
 
-**Another bottleneck that can appear is the** [**compile**](https://www.qrisp.eu/reference/Core/generated/qrisp.QuantumSession.compile.html#qrisp.QuantumSession.compile) **method as the qubit allocation algorithm can also scale bad for really large algorithms. For this problem the IterationEnvironment exposes the precompile keyword. Setting this keyword to True will perform the Qubit allocation algorithm on the QuantumEnvironments content and then (if necessary) allocate another** [**QuantumVariable**](https://www.qrisp.eu/reference/Core/QuantumVariable.html#quantumvariable) **to accomodate the workspace qubits of the compilation result. This way there is only a single (de)allocation per IterationEnvironment.**“ \[29\]
+**Another bottleneck that can appear is the** [**compile**](https://www.qrisp.eu/reference/Core/generated/qrisp.QuantumSession.compile.html#qrisp.QuantumSession.compile) **method as the qubit allocation algorithm can also scale bad for really large algorithms. For this problem the IterationEnvironment exposes the precompile keyword. Setting this keyword to True will perform the Qubit allocation algorithm on the QuantumEnvironments content and then (if necessary) allocate another [QuantumVariable](https://www.qrisp.eu/reference/Core/QuantumVariable.html"%20\l%20"quantumvariable) to accomodate the workspace qubits of the compilation result. This way there is only a single (de)allocation per IterationEnvironment.**“ \[29\]
 
 #### Class constructor and attributes:
 
@@ -1674,8 +1708,6 @@ This concludes the QEnvironment and QPrimitive class diagram.
 
 ## QuantumVariables
 
-<img width="1251" height="3024" alt="QuantumVariables" src="https://github.com/user-attachments/assets/da79332c-c406-4a1c-bc02-a6311dba3531" />
-
 ### Information about classes and methods
 
 The ‘**QuantumVariables**’ diagram is named after the central class of the diagram. It unites the different Quantum Variables with its descendants, outlining the class hierarchy. Different implementations of ‘**QuantumVariable**’ can be found in this diagram.
@@ -1772,7 +1804,7 @@ The ‘**QuantumBool**’ class is described in the official Qrisp documentation
 
 “**QuantumBools are the quantum type, which represents boolean truth values. They are the return type of comparison operators like the equality ==.**
 
-**Apart from their behavior as a QuantumVariable, they can also be treated like** [**ControlEnvironments**](https://www.qrisp.eu/reference/Quantum%20Environments/ControlEnvironment.html#controlenvironment)**.**”
+**Apart from their behavior as a QuantumVariable, they can also be treated like [ControlEnvironments](https://www.qrisp.eu/reference/Quantum%20Environments/ControlEnvironment.html"%20\l%20"controlenvironment).**”
 
 #### Class constructor and attributes:
 
@@ -1814,3 +1846,32 @@ The non-dunder methods are as follows:
 This class has multiple dunder methods and can be used as an environment. The dunder methods are labelled with ‘**&lt;<&gt;>**’ notation. Furthermore the class has a ‘**ControlEnvironment**’ or ‘**ClControlEnvironment**’ composition (the ‘**env**’ attribute can be either). The class inherits from the ‘**QuantumVariable**’ class.
 
 ### QuantumColor
+
+#### Class functionality:
+
+The ‘**QuantumBool**’ class is described in the code of its implementation \[34\]:
+
+“The QuantumColor is a custom QuantumVariable implemented with tackling the Max-k-Colorable-Subgraph problem and other coloring optimization problems in mind. It provides flexibility in choosing encoding methods and leverages efficient data structures like QuantumArrays to enhance computational performance.
+
+&nbsp;The QuantumColor class takes as input a list of colors and a flag indicating the preferred encoding method - binary or one-hot encoding. The choice of encoding method has implications for how colors are represented in the quantum computation.
+
+In binary encoding, each color is represented by a unique binary number. For instance, if there are four colors, Red, Green, Blue, and Yellow, they can be represented, for example, as \[0,0\], \[0,1\], \[1,0\], and \[1,1\] respectively.
+
+In contrast, one-hot encoding represents each color as an array where only one element is 1 and the rest are 0. Using the same four-color example, red can be represented as \[1,0,0,0\], green as \[0,1,0,0\], blue as \[0,0,1,0\], and yellow as \[0,0,0,1\].
+
+Another key feature of the QuantumColor class is its use of QuantumArrays. QuantumArrays are data structures designed for efficient quantum computation. They allow for compact representation and manipulation of quantum states and operators.”
+
+#### Class constructor:
+
+The class constructor receives two parameters, which get instantiated:
+
+- **list_of_colors: List&lt;Integer&gt; -** “The list of colors to be used in the coloring problem instance” \[34\]
+- **one_hot_enc: bool** – “The flag to indicate whether to use one-hot encoding. If False, binary encoding is used. Default is True.“ \[34\]
+
+#### Class methods:
+
+The class has one method ‘**decoder**’, which returns the decoded color, if existing.
+
+#### Details and design decisions:
+
+The class inherits from the ‘**QuantumVariable**’ class.
