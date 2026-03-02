@@ -129,7 +129,14 @@ Class constructor:
 For instantiation it receives a function **‘batch_run_func’**, which is described in the documentation as: “**A function that recieves a list of tuples in the form list\[tuple\[‘QuantumCircuit’, int\]\], which represents the quantum circuits and the corresponding shots to execute on the backend. It should return a list of dictionaries, where each dictionary corresponds to the measurement results of the appropriate backend call**.” \[12\].
 
 Class attributes:  
-**‘batch_run_func’**, which is the function instantiated in the constructor. **‘batch’**, which is a list of tuples, that contain ‘QuantumCircuit’s and integers. **‘results_available’** as a bool and **‘result’**, which is implemented as a map which maps an integer to an integer.
+**‘batch_run_func’**, which is the function instantiated in the constructor. **‘batch’**, which is a list of tuples, that contain ‘QuantumCircuit’s and integers. **‘results_available’** as a bool and **‘result’**, which is implemented as a map which maps an integer to an integer. ‘**backend_exception**’ is an attribute which is empty by default, if it is not empty, an exception will be thrown in the ‘**run**’ method.
+
+#### Class methods:
+
+The class implements the following methods:
+
+- ‘**run**’ – This method runs the the ‘**BatchedBackend**’ object.
+- ‘**dispatched**’ – “**This method dispatches all collected queries and seubsequently resumes their threads.**” \[34\]
 
 #### Details and design decisions:
 
