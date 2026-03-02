@@ -14,8 +14,7 @@ In Python, class attributes describe what is in other statically typed object or
 
 ## Backends
 
-<img width="1281" height="734" alt="Backends" src="https://github.com/user-attachments/assets/0c335881-586c-4554-b975-46cee81fe4a2" />
-
+<img width="1281" height="774" alt="Backends" src="https://github.com/user-attachments/assets/009bfaed-6eab-47c2-8191-02e8e40cf357" />
 
 ### Information about classes and methods
 
