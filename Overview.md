@@ -39,7 +39,7 @@ Qrisp supports the execution of Quantum Gates on various quantum backends, inclu
 
 Read more about Backends [*here*](Class-Details#Backends)
 
-## Hamiltonian
+## Hamiltonian (Updated to 0.8)
 
 Qrisp provides a easy to use interface for simulating complex quantum behaviour of the total energy of systems, with the fundamental concept of Hamiltonians. They can be used to analyze complex interactions, for example simulating molecules in chemistry [1], but also have engineering [2], nanotechnology [3] and many more applications. The Hamiltonian UML class diagram shows all classes regarded to Hamiltonian simulation with its operations. 
 
