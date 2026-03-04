@@ -811,7 +811,7 @@ Its design and naming closely follow Qiskit’s **‘QuantumCircuit’**, enabli
 
 #### Class constructor and attributes:
 
-The class instantiates 3 parameters. One of the parameters ‘**name**’ is never used. The other parameters ‘**num_qubits’** and ‘**num_clbits**’ are integers, which determine the amount of qubits or classical bits assigned to a **‘QuantumCircuit’** object. The attributes of the class are:
+The class instantiates 2 parameters. The parameters ‘**num_qubits’** and ‘**num_clbits**’ are integers, which determine the amount of qubits or classical bits assigned to a **‘QuantumCircuit’** object. The attributes of the class are:
 
 ‘**qubit_index_counter: ndarray’**  
 An array used to keep track of the indices assigned to qubits within the circuit. It ensures that each qubit receives a unique and consistent index.
