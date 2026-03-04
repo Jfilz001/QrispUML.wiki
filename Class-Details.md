@@ -796,7 +796,7 @@ This concludes the ‘**Operations**’ UML class diagram.
 
 ## QuantumManagement
 
-<img width="1721" height="3453" alt="QuantumManagement" src="https://github.com/user-attachments/assets/1d491610-e95c-4138-9ac9-8dc888e78a45" />
+<img width="1722" height="3454" alt="QuantumManagement" src="https://github.com/user-attachments/assets/a4bce8ba-9cd9-4730-8fe0-aa080b224311" />
 
 ### Information about classes and methods
 
