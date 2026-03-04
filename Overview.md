@@ -52,7 +52,7 @@ Qrisp provides a easy to use interface for simulating complex quantum behaviour 
 
 Read more about Hamiltonian [*here*](Class-Details#Hamiltonian)
 
-## Permeability
+## Permeability (Updated to 0.8)
 
 Permeability is introduced into Qrisp’s implementation of uncomputation to generalize the concept of a controlled operation [4]. Qrisp uses the following classes to represent a DAG (directed acyclic graph) as a Permeability Graph, which is implemented as a subclass of NetworkX’s DiGraph class, whose details are omitted here.
 
