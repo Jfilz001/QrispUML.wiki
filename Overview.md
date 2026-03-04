@@ -94,7 +94,7 @@ In quantum computing there are various operations to manipulate the state of qub
 
 Read more about Operations [*here*](Class-Details#Operations)
 
-## QuantumManagement
+## QuantumManagement (Updated to 0.8)
 
 Qrisp provides a variety of classes to handle quantum variables. Session, circuit, and quantum state management are handled in different classes and provide a comprehensive framework of automation, maintaining interoperability with low-level representations like OpenQASM [5]. Following classes implement stated functionalities.
 
