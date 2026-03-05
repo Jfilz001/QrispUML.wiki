@@ -109,7 +109,7 @@ Qrisp provides a variety of classes to handle quantum variables. Session, circui
 
 Read more about QuantumManagement [*here*](Class-Details#QuantumManagement)
 
-## Tensor
+## Tensor (Updated to 0.8)
 
 Qrisp supports tensor algebra similar to NumPy, but adapted for quantum states. With the classes listed below, Qrisp implements miscellaneous types of arrays. The framework includes TensorFactor, a class that holds an instance of one of the array classes. The class also provides slicing, reshaping, tensor-contraction and matrix multiplication operations.
 
