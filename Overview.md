@@ -122,12 +122,11 @@ Qrisp supports tensor algebra similar to NumPy, but adapted for quantum states. 
 
 Read more about Tensor [*here*](Class-Details#Tensor)
 
-## QEnvironment and QPrimitive
+## QEnvironment and QPrimitive (Updated to 0.8)
 Qrisp supplies multiple environments that can be accessed with the python statement with. Qrisp treats these as if working with unmanaged resources, such as file streams. The environments are evaluated and result in an object that supports the context management protocol. For this the dunder methods ‘__enter__’ and ‘__exit__’ must be individually specified for the classes. Additionally the ‘QuantumPrimitive’ class and descendants are specified as the ‘QuantumEnvironments’ inherit from it.
 
 **Classes described in QEnvironemnt**
 - QuantumPrimitive
-- OperationPrimitive
 - QuantumEnvironment
 - ClControlEnvironment
 - ConjugationEnvironment
