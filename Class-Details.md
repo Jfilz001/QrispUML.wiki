@@ -1328,7 +1328,7 @@ This concludes the ‘**Tensor**’ diagram.
 
 ## QEnvironment and QPrimitive
 
-<img width="2611" height="2464" alt="QEnvironment and QPrimitive" src="https://github.com/user-attachments/assets/75bb4149-f2d0-485f-88e3-f1e14c826e46" />
+<img width="2611" height="2464" alt="QEnvironment, QPrimitive" src="https://github.com/user-attachments/assets/f3a317c3-3a3d-4014-a99f-fb5d3b50ce3e" />
 
 ### Information about classes and methods
 
@@ -1348,7 +1348,7 @@ The class constructor has one parameter that receives the ‘**name**’ as a st
 
 The class does not have methods. Even though it is stated in the description that it is on top of the class hierarchy, this only means the top of the Qrisp hierarchy part of this diagram. The top of this diagram is the ‘**Primitive**’ class, ‘**QuantumPrimitive**’ inherits from it.
 
-### OperationPrimitive
+### OperationPrimitive (not in 0.8)
 
 #### Class functionality:
 
