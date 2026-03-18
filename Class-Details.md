@@ -1870,3 +1870,217 @@ The non-dunder methods are as follows:
 This class has multiple dunder methods and can be used as an environment. The dunder methods are labelled with ‘**&lt;<&gt;>**’ notation. Furthermore the class has a ‘**ControlEnvironment**’ or ‘**ClControlEnvironment**’ composition (the ‘**env**’ attribute can be either). The class inherits from the ‘**QuantumVariable**’ class.
 
 ### QuantumColor
+
+#### Class functionality:
+
+The ‘**QuantumBool**’ class is described in the code of its implementation \[34\]:
+
+“The QuantumColor is a custom QuantumVariable implemented with tackling the Max-k-Colorable-Subgraph problem and other coloring optimization problems in mind. It provides flexibility in choosing encoding methods and leverages efficient data structures like QuantumArrays to enhance computational performance.
+
+&nbsp;The QuantumColor class takes as input a list of colors and a flag indicating the preferred encoding method - binary or one-hot encoding. The choice of encoding method has implications for how colors are represented in the quantum computation.
+
+In binary encoding, each color is represented by a unique binary number. For instance, if there are four colors, Red, Green, Blue, and Yellow, they can be represented, for example, as \[0,0\], \[0,1\], \[1,0\], and \[1,1\] respectively.
+
+In contrast, one-hot encoding represents each color as an array where only one element is 1 and the rest are 0. Using the same four-color example, red can be represented as \[1,0,0,0\], green as \[0,1,0,0\], blue as \[0,0,1,0\], and yellow as \[0,0,0,1\].
+
+Another key feature of the QuantumColor class is its use of QuantumArrays. QuantumArrays are data structures designed for efficient quantum computation. They allow for compact representation and manipulation of quantum states and operators.”
+
+#### Class constructor:
+
+The class constructor receives two parameters, which get instantiated:
+
+- **list_of_colors: List&lt;Integer&gt; -** “The list of colors to be used in the coloring problem instance” \[34\]
+- **one_hot_enc: bool** – “The flag to indicate whether to use one-hot encoding. If False, binary encoding is used. Default is True.“ \[34\]
+
+#### Class methods:
+
+The class has one method ‘**decoder**’, which returns the decoded color, if existing.
+
+#### Details and design decisions:
+
+The class inherits from the ‘**QuantumVariable**’ class.
+
+### CustomQuantumVariable
+
+#### Class functionality:
+
+This class is embedded in a function ‘**custom_qv**’ that can be found in the ‘**utility.py**’ file. The class provides a decoder function to return a specified label.
+
+#### Class constructor:
+
+The class constructor receives two parameters:
+
+- **qs: QuantumSession** – this parameter is used to instantiate the parent constructor
+- **name: String** – this parameter is used to instantiate the parent constructor
+
+#### Class methods:
+
+The only class is the decoder class, that returns a label.
+
+#### Details and design decisions:
+
+The class is within a function of the utility.py file. It inherits from the ‘**QuantumVariable**’ class.
+
+### QuantumChar
+
+#### Class functionality:
+
+The ‘**QuantumChar**’ class is described in the code of its implementation \[34\]:
+
+“**A QuantumVariable which represents characters. By default, the QuantumChar is initialized in NISQ mode, meaning that instead of 256 characters it can only hold 32, saving almost 40% in qubit cost**.”
+
+#### Class constructor and attributes:
+
+The class constructor receives three parameters:
+
+- **qs: QuantumSession** – this parameter is used for the parent constructor and is by default null
+- **name: String** - this parameter is used for the parent constructor and is by default null
+- **nisq_char: bool** – this parameter is instantiated by default as true and marks whether the ‘**QuantumChar**’ is initialized in NISQ mode
+
+#### Class methods:
+
+The class has a single method decoder, that returns the according char to an integer.
+
+#### Details and design decisions:
+
+The class inherits from the parent class ‘**QuantumVariable**’.
+
+### QuantumFloat
+
+#### Class functionality:
+
+As described in the official Qrisp documentation \[35\]:
+
+“**This subclass of** [**QuantumVariable**](https://www.qrisp.eu/reference/Core/QuantumVariable.html#quantumvariable) **can represent floating point numbers (signed and unsigned) up to an arbitrary precision.**
+
+**The technical details of the employed arithmetic can be found in this** [**article**](https://ieeexplore.ieee.org/document/9815035)**.**”
+
+#### Class constructor and attributes:
+
+The class receives 5 parameters:
+
+- **‘msize: int’** – The amount of qubits the ‘**QuantumFloat**’ holds. The size depends on the sign of the ‘**QuantumFloat**’. It becomes instantiated by a method with the ‘**@attribute**’ decorator, converting the method into an attribute.
+- **exponent: int** – This integer determines the precision and value range of the ‘**QuantumFloat**’. It is by default 0 and becomes instantiated.
+- **qs: QuantumSession –** This ‘**QuantumSession**’ is the session in which the ‘**QuantumFloat**’ gets embedded in. This parameter is used for the parent constructor.
+- **name: String** – “A name which uniquely identifies the QuantumVariable. If ended with a \*, name is allowed to be updated if a naming collision arises. By default, Qrisp will try to infer the name of the Python variable - otherwise a generic name is given“ \[35\]. It is by default null and is used in the parent constructor.
+- **Signed: bool** – this bool determines if the ‘**QuantumFloat**’ is able to represent negative integers. It is by default false and becomes instantiated.
+
+The class attributes are:
+
+- **static_attributes: List&lt;String&gt;** \- This attribute defines object attributes that are treated as constant for JAX-Tracing.
+- **mshape**: (int, int) – This attribute describes the significance range of the mantissa in powers of 2
+
+#### Class methods:
+
+The class has many dunder methods that alter the functionality python uses arithmetic, representation and other operations on a ‘**QuantumFloat**’ object. In the following there is differentiation in dunder methods and standard methods:
+
+Dunder methods:
+
+- ‘**\__add__**’ – this dunder method changes the logic of the addition operation (+) for ‘**QuantumFloat**’. It enables quantum addition between two ‘**QuantumFloat**’ objects or between a ‘**QuantumFloat**’ and a classical number.
+- **‘\__sub__**’ – this dunder method changes the logic of the subtraction operation (-). It performs quantum subtraction between two ‘**QuantumFloat**’ objects or between a ‘**QuantumFloat**’ and a classical value.
+- ‘**\__mul__**’ – this dunder method changes the logic of the multiplication operation (\*). It allows multiplication between two ‘**QuantumFloat**’ objects or between a ‘**QuantumFloat**’ and an integer.
+- **‘\__truediv__**’ – this dunder method changes the logic of the division operation (/). It performs quantum division using the internal quantum division algorithm.
+- ‘**\__floordiv__**’ – this dunder method changes the logic of the floor division operation (//). It performs integer division for unsigned ‘**QuantumFloat**’ values.
+- **‘\__pow__**’ – this dunder method changes the logic of the power operation ()\*\*. It enables exponentiation of a ‘**QuantumFloat**’, including inversion when the exponent is -1.
+- ‘**\__radd__**’ – this dunder method implements right-side addition so that addition works when a ‘**QuantumFloat**’ appears on the right side of the + operator.
+- **‘\__rmul__**’ – this dunder method implements right-side multiplication so multiplication works when a ‘**QuantumFloat**’ appears on the right side of \*.
+- ‘**\__rsub__**’ – this dunder method implements right-side subtraction, allowing expressions where the ‘**QuantumFloat**’ appears on the right side of -.
+
+- ‘**\__iadd__**’ – this dunder method changes the logic of the in-place addition operation (+=). It modifies the current ‘**QuantumFloat**’ directly instead of creating a new one.
+- ‘**\__isub__**’ – this dunder method changes the logic of the in-place subtraction operation (-=). It subtracts a value directly from the existing ‘**QuantumFloat**’.
+- ‘**\__imul__**’ – this dunder method changes the logic of the in-place multiplication operation (\*=). It multiplies the ‘**QuantumFloat**’ by a classical value directly in the same register.
+- ‘**\__ilshift__**’ – this dunder method changes the logic of the left bit shift operation (<<=). It increases the exponent of the ‘**QuantumFloat**’.
+- ‘**\__irshift__**’ – this dunder method changes the logic of the right bit shift operation (>>=). It decreases the exponent of the ‘**QuantumFloat**’.
+- ‘**\__lt__**’ – this dunder method changes the logic of the less-than comparison (<) between ‘**QuantumFloat**’ values or classical numbers and returns a ‘**QuantumBool**’.
+- ‘**\__gt__**’ – this dunder method changes the logic of the greater-than comparison (>) and returns a ‘**QuantumBool’**.
+- ‘**\__le__**’ – this dunder method changes the logic of the less-than-or-equal comparison (<=).
+- ‘**\__ge__**’ – this dunder method changes the logic of the greater-than-or-equal comparison (>=).
+- **‘\__eq__**’ – this dunder method changes the logic of the equality comparison (==) between ‘**QuantumFloat**’ objects or classical values and returns a ‘**QuantumBool**’.
+- ‘**\__ne__**’ – this dunder method changes the logic of the inequality comparison (!=).
+- **‘\__hash__**’ – this dunder method defines the hash value of the object, allowing ‘**QuantumFloat**’ instances to be used in hashed data structures such as dictionaries or sets.
+
+Normal methods:
+
+- ‘**decoder**’ – this method converts a basis state index into the classical number represented by the **‘QuantumFloat’**. For signed numbers it applies the signed integer isomorphism and then scales the result by the exponent.
+- ‘**jdecoder’** – this method provides a JAX-compatible version of the decoder, returning the decoded value during tracing or JIT execution.
+- ‘**encoder**’ – this method converts a classical numeric value into the integer basis state index used internally by the ‘**QuantumFloat**’ representation.
+- ‘**sb_poly**’ – Described in the code \[34\]: ‘**Returns the semi-boolean polynomial of this ‘QuantumFloat’ where ‘m’ specifies the image extension parameter.**’
+- ‘**encode**’ – this method initializes the ‘**QuantumFloat**’ with a given classical value. If rounding is enabled, the value is first rounded to the closest representable number before encoding.
+- ‘**exp_shift**’ – described in the code \[34\]: ‘**Performs an internal bit shift. Note that this method doesn't cost any quantum gates. \[…\]**‘
+- ‘**add_sign**’ – described in the code \[34\]: ‘**Turns an unsigned QuantumFloat into its signed version.**’
+- ‘**sign**’ – described in the code \[34\]: ‘R**eturns the sign qubit. This qubit is in state |1> if the QuantumFloat holds a negative value and in state |0> otherwise.**’
+- ’**init_from**’ – this method initializes the ‘**QuantumFloat**’ with the value stored in another ‘**QuantumFloat**’, copying the encoded state between registers while checking for overflow or rounding issues.
+- ‘**incr**’ – this method increments the ‘**QuantumFloat**’ object depending on the exponent or a given value x using a quantum increment operation.
+- ‘**significant**’ – described in the code \[34\]: ‘**Returns the qubit with significance k**’
+- ‘**truncate**’ – described in the code \[34\]: ‘**Receives a regular float and returns the float that is closest to the input but can still be encoded.**’
+- ‘**get_ev**’ – described in the code \[34\]: ‘**Retrieves the expectation value of self.**
+- ‘**quantum_bit_shift**’ – described in the code \[34\]: ‘**Performs a bit shift in the quantum device. While ‘exp_shift’ performs a bit shift in the compiler (thus costing no quantum gates) this method performs the bitshift on the hardware. This has the advantage, that it can be controlled if called within a ‘ControlEnvironment’ and furthermore admits bit shifts based on the state of a ‘QuantumFloat’**.
+
+#### _Details and design decisions:_
+
+This class has many dunder methods, which also have the ’**@gate_wrap**’ annotation. For these methods the &lt;<&gt;> notation holds multiple terms to describe the behavior. The class has two methods ‘**msize**’ and ‘**mshape’** that are declared with the ‘**@property**’ declaration. These attributes are shown in the diagram as normal attributes, though they are methods that implement a special logic for the attributes. ‘**QuantumFloat**’ inherits from the parent class ‘**QuantumVariable**’.
+
+### OHQInt
+
+#### Class functionality:
+
+‘**OHQInt**’ is a specialized quantum integer type used internally for optimized high-level quantum arithmetic
+
+#### Class methods:
+
+The class has the following methods:
+
+- ‘**decoder**’ – this method takes an integer i and checks if it is to the power of two. If yes it will return the log of base 2 of the integer as a integer, otherwise it will return the integer -3.
+- ‘**\__eq__**’ – this dunder method changes the == operation for ‘**OHQInt**’ objects and returns a ‘**QuantumBool**’ that is controlled via CNOT with the specified Qubit ‘**other**’. (in case other is not a int, the method raises an exception)
+- ‘**\__hash__**’ – this method is a copy of the ‘**hash**’ of the parent class ‘**QuantumVariable**’
+- ‘**is_even**’ – this method returns a ‘**QuantumBool**’ that is controlled via CNOT and the even Qubits from the ‘**OHQInt**’ object.
+- ‘i**s_odd**’ – this method returns a ‘**QuantumBool**’ that is controlled via CNOT and the odd Qubits from the ‘**OHQInt**’ object.
+- ‘**\__lt__**’ – this method returns a ‘**QuantumBool**’ that is controlled via CNOT and the Qubits of the ‘**OHQInt**’ that have a smaller order than the specified ‘**other**’ integer. (If ‘**other**’ is not a integer the method raises a exception)
+
+#### Details and design decisions:
+
+This class does not have unique attributes or a constructor. It has dunder methods that alter the behavior of representations and operations on the object. They are noted with the &lt;<&gt;> notation. The class inherits from the parent class ‘**QuantumVariable**’.
+
+### QuantumArray
+
+#### Class functionality:
+
+As described in the official Qrisp documentation \[36\]:
+
+“This class allows the convenient management of multiple ‘**QuantumVariable**’ objects of one type. Inspired by the well known numpy ndarray, the ‘**QuantumArray**’ supports many convenient array manipulation methods.”
+
+#### Class constructor and attributes:
+
+The ‘**QuantumArray**’ class constructor has 3 parameters:
+
+- ‘**qtype: QuantumVariable**’ – this parameter is central to this class and becomes instantiated. It needs to be defined inside a tracing context. It is defined as an attribute with the ‘**@property**’ annotation and can be a List of ‘**QuantumVariable**’ objects too, if outside of a tracing context.
+- ‘**shape: int | np.integer**’ – this attribute can be a normal integer or a numpy integer. It determines the shape of the ‘**QuantumArray**’ object. It is defined as an attribute with the ‘**@property**’ annotation and is a tuple of integers.
+- ‘**qs: QuantumSession**’ – this is the ‘**QuantumSession**’ object in which the ‘**QuantumArray**’ object becomes embedded in. ‘**qs**’ gets instantiated within the constructor and is optional.
+
+The attributes of the class are:
+
+- ‘**ind_array: jnp.array**’ – a jax numpy array used as a central data structure to enable fast compilation to the ‘**QuantumArray**’.
+- ‘**qtype_template: QuantumVariableTemplate**’ – a template used to construct the ‘**qtype**’ with a ‘**DynamicQubitArray**’
+- ‘**qs: QuantumSession**’ – this ‘**QuantumSession**’ object is important for handling session data, such as tracing qubits.
+- ‘**qb_array: DynamicQubitArray**’ – this ‘**DynamicQubitArray**’ is used to construct the ‘**qtype**’ and is used for tracing
+- ‘**qv_list: List&lt;QuantumVariable&gt;**’ – this List of ‘**QuantumVariable**’ objects is used for indexing the ‘**QuantumVariables**’ the ‘**QuantumArray**’ holds.
+- ‘**size: int**’ – This is the size of the ‘**QuantumArray**’ object.
+- ‘**ndim: int**’ – This is how many dimensions the ‘**ind_array**’ object has.
+
+#### Class methods:
+
+The class has many dunder methods that alter the functionality python uses arithmetic, representation and other operations on a ‘**QuantumFloat**’ object. In the following there is differentiation in dunder methods and standard methods:
+
+Dunder methods:
+
+- ‘**\__getitem__**’ – this dunder method changes the logic of the indexing operation (\[\]). It allows retrieving either a single QuantumVariable or a sliced QuantumArray. The method also supports quantum indexing, where a QuantumFloat can be used as an index, returning a quantum environment containing the selected array element.
+- ‘**\__setitem__**’ – this dunder method changes the logic of assignment to array elements (array\[...\] = value). It encodes classical values into the selected slice or element of the QuantumArray.
+- ‘**\__matmul__**’ – this dunder method changes the logic of the matrix multiplication operator (@). It performs quantum matrix multiplication between two QuantumArray objects or between a QuantumArray and a classical NumPy matrix.
+- ‘**\__rmatmul__**’ – this dunder method implements right-side matrix multiplication so that multiplication works when a QuantumArray appears on the right side of the @ operator.
+- ‘**\__iter__**’ – this dunder method enables iteration over the elements of the QuantumArray, returning a QuantumArrayIterator that iterates through the flattened array elements.
+- ‘**\__array_ufunc__**’ – this dunder method integrates the QuantumArray with NumPy’s universal function system. It intercepts operations such as np.matmul and redirects them to the corresponding QuantumArray implementation.
+- ‘**\__len__**’ – this dunder method defines the length of the QuantumArray. It returns the length of the first dimension of the internal index array.
+- ‘**\__str__**’ – this dunder method defines the string representation of the QuantumArray. In normal mode it returns the measurement results of the array, while in tracing mode it returns a placeholder string describing the array shape.
+- **‘\__add_\_’** – this dunder method changes the logic of the addition operation (+). It performs element-wise quantum addition between two QuantumArray objects or between a QuantumArray and a classical scalar or array.
+- **\__sub__** – this dunder method changes the logic of the subtraction operation (-). It performs element-wise quantum subtraction between two arrays or between a QuantumArray and classical values.
+- **\__mul__** – this dunder method changes the logic of the multiplication operation (\*). It performs element-wise quantum multiplication between arrays or between a QuantumArray and classical values.
