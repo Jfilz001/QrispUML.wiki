@@ -1731,6 +1731,7 @@ This concludes the QEnvironment and QPrimitive class diagram.
 ## QuantumVariables
 
 <img width="1251" height="3024" alt="QuantumVariables" src="https://github.com/user-attachments/assets/da79332c-c406-4a1c-bc02-a6311dba3531" />
+![QuantumVariables Diagram](documentation/class_diagrams/QuantumVariables.png)
 
 ### Information about classes and methods
 
