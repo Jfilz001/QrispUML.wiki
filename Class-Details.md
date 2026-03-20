@@ -2069,18 +2069,73 @@ The attributes of the class are:
 
 #### Class methods:
 
-The class has many dunder methods that alter the functionality python uses arithmetic, representation and other operations on a ‘**QuantumFloat**’ object. In the following there is differentiation in dunder methods and standard methods:
+The class has many dunder methods that alter the functionality how Qrisp uses arithmetics, representation and other operations on a ‘**QuantumArray**’ object. Furthermore, this class contains internal helper methods that support the implementation of arithmetic operations. In the following is a differentiation in dunder methods, standard methods and internal helper methods:
 
 Dunder methods:
 
-- ‘**\__getitem__**’ – this dunder method changes the logic of the indexing operation (\[\]). It allows retrieving either a single QuantumVariable or a sliced QuantumArray. The method also supports quantum indexing, where a QuantumFloat can be used as an index, returning a quantum environment containing the selected array element.
-- ‘**\__setitem__**’ – this dunder method changes the logic of assignment to array elements (array\[...\] = value). It encodes classical values into the selected slice or element of the QuantumArray.
-- ‘**\__matmul__**’ – this dunder method changes the logic of the matrix multiplication operator (@). It performs quantum matrix multiplication between two QuantumArray objects or between a QuantumArray and a classical NumPy matrix.
-- ‘**\__rmatmul__**’ – this dunder method implements right-side matrix multiplication so that multiplication works when a QuantumArray appears on the right side of the @ operator.
-- ‘**\__iter__**’ – this dunder method enables iteration over the elements of the QuantumArray, returning a QuantumArrayIterator that iterates through the flattened array elements.
-- ‘**\__array_ufunc__**’ – this dunder method integrates the QuantumArray with NumPy’s universal function system. It intercepts operations such as np.matmul and redirects them to the corresponding QuantumArray implementation.
-- ‘**\__len__**’ – this dunder method defines the length of the QuantumArray. It returns the length of the first dimension of the internal index array.
-- ‘**\__str__**’ – this dunder method defines the string representation of the QuantumArray. In normal mode it returns the measurement results of the array, while in tracing mode it returns a placeholder string describing the array shape.
-- **‘\__add_\_’** – this dunder method changes the logic of the addition operation (+). It performs element-wise quantum addition between two QuantumArray objects or between a QuantumArray and a classical scalar or array.
-- **\__sub__** – this dunder method changes the logic of the subtraction operation (-). It performs element-wise quantum subtraction between two arrays or between a QuantumArray and classical values.
-- **\__mul__** – this dunder method changes the logic of the multiplication operation (\*). It performs element-wise quantum multiplication between arrays or between a QuantumArray and classical values.
+- ‘**\__getitem__**’ – this dunder method changes the logic of the indexing operation. It allows retrieving either a single ‘**QuantumVariable**’ or a sliced ‘**QuantumArray**’. The method also supports quantum indexing, where a ‘**QuantumFloat**’ can be used as an index, returning a ‘**QuantumEnvironment**’ containing the selected array element.
+- ‘**\__setitem__**’ – this dunder method changes the logic of assignment to array elements. It encodes classical values into the selected slice or element of the ‘**QuantumArray**’.
+- ‘**\__matmul__**’ – this dunder method changes the logic of the matrix multiplication operator (@). It performs quantum matrix multiplication between two ‘**QuantumArray**’ objects or between a ‘**QuantumArray**’ and a classical NumPy matrix.
+- ‘**\__rmatmul__**’ – this dunder method implements right-side matrix multiplication so that multiplication works when a ‘**QuantumArray**’ appears on the right side of the @ operator.
+- ‘**\__iter__**’ – this dunder method enables iteration over the elements of the ‘**QuantumArray**’, returning a ‘**QuantumArrayIterator**’ that iterates through the flattened array elements.
+- ‘**\__array_ufunc__**’ – this dunder method integrates the ‘**QuantumArray**’ with NumPy’s universal function system. It intercepts operations such as np.matmul and redirects them to the corresponding ‘**QuantumArray**’ implementation.
+- ‘**\__len__**’ – this dunder method defines the length of the ‘**QuantumArray**’. It returns the length of the first dimension of the internal index array.
+- ‘**\__str__**’ – this dunder method defines the string representation of the ‘**QuantumArray**’. In normal mode it returns the measurement results of the array, while in tracing mode it returns a placeholder string describing the array shape.
+- **‘\__add_\_’** – this dunder method changes the logic of the addition operation. It performs element-wise quantum addition between two ‘**QuantumArray**’ objects or between a ‘**QuantumArray**’ and a classical scalar or array.
+- ‘**\__sub__**’ – this dunder method changes the logic of the subtraction operation. It performs element-wise quantum subtraction between two arrays or between a ‘**QuantumArray**’ and classical values.
+- ‘**\__mul__**’ – this dunder method changes the logic of the multiplication operation. It performs element-wise quantum multiplication between arrays or between a ‘**QuantumArray**’ and classical values.
+- ‘**\__eq__**’ – this dunder method changes the logic of the equality comparison. It performs element-wise comparison between arrays or classical values and returns a ‘**QuantumArray**’ of ‘**QuantumBool**’.
+- ‘**\__ne__**’ – this dunder method changes the logic of the inequality comparison. It returns a ‘**QuantumArray**’ containing the result of element-wise inequality tests.
+- **‘\__gt__**’ – this dunder method changes the logic of the greater-than comparison. It returns a ‘**QuantumArray**’ of ‘**QuantumBool**’ values.
+- **‘\__ge__**’ – this dunder method changes the logic of the greater-than-or-equal comparison.
+- **‘\__lt__**’ – this dunder method changes the logic of the less-than comparison.
+- ‘**\__le__**’ – this dunder method changes the logic of the less-than-or-equal comparison.
+- ‘**\__iadd__**’ – this dunder method changes the logic of the in-place addition operation. It performs element-wise quantum addition and updates the array directly.
+- ‘**\__isub__**’ – this dunder method changes the logic of the in-place subtraction operation. It subtracts values from the existing ‘**QuantumArray**’.
+- ‘**\__imul__**‘– this dunder method changes the logic of the in-place multiplication operation. It multiplies the current ‘**QuantumArray**’ by another array or classical value in place.
+- ‘**\__lshift__**’ – this dunder method changes the logic of the left shift operator (<<). It allows injecting a quantum function into the array so the function operates on each element.
+- ‘**\__lshift_o__**’ – this method is a variant of the injection operator that redirects quantum functions to operate on the entire ‘**QuantumArray**’.
+
+Normal methods:
+
+- ‘**encode**’ – this method initializes the ‘**QuantumArray**’ with classical values by encoding them into the quantum registers. It sets the array into the corresponding computational basis state.
+- ‘**reshape**’ – this method changes the shape of the ‘**QuantumArray**’ without allocating new qubits. It returns a view with the specified shape, similar to NumPy’s reshape.
+- ‘**flatten**’ – this method flattens the ‘**QuantumArray**’ into a one-dimensional array view without allocating new qubits.
+- ‘**ravel**’ – this method ravels the array into a one-dimensional view, similar to NumPy’s ravel.
+- ‘**transpose**’ – this method rearranges the axes of the ‘**QuantumArray**’, returning a view with the axes permuted. The method can receive multiple integers (thus n\*int)
+- ‘**swapaxes**’ – this method swaps two axes of the ‘**QuantumArray**’, returning a new view of the array.
+- ‘**concatenate’** – this method concatenates two ‘**QuantumArray**’ objects along a specified axis. The arrays must have compatible ‘**qtype**’ definitions.
+- ‘**delete**’ – this method deletes all ‘**QuantumVariables**’ contained in the array by releasing their qubits. Optionally, it can verify that the qubits are in the |0⟩ state.
+- ‘**duplicate**’ – this method creates a fresh ‘**QuantumArray**’ with the same ‘**qtype**’ and shape. If the ‘**init**’ parameter is set to True, the values from the original array are copied into the new one.
+- ‘**measure**’ – this method measures each element of the ‘**QuantumArray**’ and returns a classical array containing the measurement results.
+- ‘**get_measurement**’ – this method executes the ‘**QuantumCircuit**’ and retrieves the measurement distribution of the entire array. The results are returned as a dictionary mapping ‘**OutcomeArray**’ objects to probabilities.
+- ‘**decoder**’ – this method converts a measurement result (represented as an integer basis state index) into a classical ‘**OutcomeArray**’ representing the measured values of the ‘**QuantumArray**’.
+- ‘**most_likely**’ – this method performs a measurement and returns the most probable outcome state of the array.
+
+Internal helper methods:
+
+- ‘**\_element_wise_out_of_place_injection**’ – this internal method applies a function element-wise and returns a new ‘**QuantumArray**’ containing the results.
+- ‘**\_element_wise_in_place_call**’ – this internal method applies a function element-wise directly on the existing ‘**QuantumArray**’.
+- ‘**\_validate_arithmetic**’ – this internal method validates the compatibility of operands for element-wise arithmetic operations, checking both type and shape.
+
+#### Details and design decisions:
+
+The class features many different types of dunder and helper methods, they come as **&lt;<helper&gt;>**, **&lt;<operation&gt;>**, **&lt;<arithmetic&gt;>** and **&lt;<indexing&gt;>**. The ‘**@lifted**’ annotation is described in the diagram as **&lt;<lifted&gt;>**. The class has 2 aggregations: ‘**QuantumSession**’ and a List of ‘**QuantumVariable**’ objects, as they can exist outside a ‘**QuantumArray**’ object. Additionally the class has 4 Aggregations to ‘**jnp.array**’, ‘**QuantumVariableTemplate**’, ‘**DynamicQubitArray**’ and a (list of) ‘**QuantumVariable**’ object(s).
+
+### QuantumArrayIterator
+
+#### Class functionality:
+
+This class supplies a ‘**QuantumArrayIterator**’ that can be used for traversing a ‘**QuantumArray**’. It is implemented like a classical Iterator class.
+
+#### Class constructor and attributes:
+
+The class constructor receives a ‘**QuantumArray**’ for traversal. The counter is instantiated in the class constructor as a integer.
+
+#### Class methods:
+
+The only method of this class is the ‘**\__next__**’ method, used to obtain the next element and to increase the counter
+
+#### Details and design decisions:
+
+The class has one method labelled with &lt;<iterator&gt;> to imply this method is used for iteration.
